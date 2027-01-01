@@ -1,0 +1,11 @@
+[Unit]
+Description=Initialize unique SSH host keys for this JetMax image
+After=local-fs.target
+Before=ssh.service ssh.socket
+ConditionPathExists=!/var/lib/jetmax-image/initialized
+[Service]
+Type=oneshot
+ExecStart=/usr/local/sbin/jetmax-firstboot
+RemainAfterExit=yes
+[Install]
+WantedBy=multi-user.target

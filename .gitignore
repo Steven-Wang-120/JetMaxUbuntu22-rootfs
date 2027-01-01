@@ -1,0 +1,15 @@
+# 大文件与镜像产物：不进 git
+payload/*.tar
+payload/*.tar.gz
+payload/*.img
+payload/*.img.xz
+*.img
+*.img.xz
+*.xz
+*.tar
+*.tar.gz
+
+# 本地临时
+*.log.tmp
+.DS_Store
+Thumbs.db

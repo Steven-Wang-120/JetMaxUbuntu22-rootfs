@@ -1,0 +1,85 @@
+{
+  "snapshot": "jetmax-rootfs-20261025",
+  "kind": "docker-container-rootfs-replica",
+  "source": {
+    "host": "windows-local",
+    "docker_image": "ubuntu:22.04",
+    "container": "jetmax-rootfs-20261025",
+    "created_utc": "2026-10-25T05:48:12.322717021Z",
+    "cmd": ["sleep", "infinity"],
+    "status": "Exited (137)",
+    "mounts": [
+      {
+        "source": "D:\\Code\\JetMaxUbuntu22\\port_artifacts\\B09\\20261025-sdimage",
+        "destination": "/output",
+        "rw": true
+      }
+    ]
+  },
+  "container_layer": {
+    "size": "1.94GB",
+    "virtual_size": "2.02GB",
+    "diff_entries": 61365,
+    "added": 61203,
+    "changed": 162,
+    "top_dirs": {
+      "/usr/share": 26739,
+      "/usr/lib": 14414,
+      "/opt/ros": 13077,
+      "/usr/include": 3217,
+      "/var/lib": 2407,
+      "/usr/bin": 338,
+      "/usr/src": 255,
+      "/etc/ssl": 245
+    }
+  },
+  "exported_tar": {
+    "path_local": "payload/jetmax-rootfs-20261025.tar",
+    "bytes": 1913200640,
+    "sha256": "76cb279ff7e1977e9f338aafb20bc58b1a9890792f08c98caced30e60626e97b",
+    "entries": 64717,
+    "in_git": false,
+    "reason_not_in_git": "1.8 GB 超过 GitHub 单文件 100 MB 限制；走 Release 附件或本地保存"
+  },
+  "os": {
+    "pretty_name": "Ubuntu 22.04.5 LTS",
+    "codename": "jammy",
+    "installed_deb_packages": 729,
+    "users": ["jetmax (uid 1000, 免密 sudo)"],
+    "ssh": "PermitRootLogin no, PasswordAuthentication no, PubkeyAuthentication yes"
+  },
+  "sanitized": {
+    "removed_from_snapshot": [
+      "etc/shadow",
+      "etc/gshadow",
+      "etc/ssh/ssh_host_ecdsa_key",
+      "etc/ssh/ssh_host_ed25519_key",
+      "etc/ssh/ssh_host_rsa_key"
+    ],
+    "note": "本地 payload tar 保留原始内容，未脱敏"
+  },
+  "related_artifacts": {
+    "workspace": "D:\\Code\\JetMaxUbuntu22",
+    "b09_output_dir": "D:\\Code\\JetMaxUbuntu22\\port_artifacts\\B09\\20261025-sdimage",
+    "b09_image": "jetmax-nano-b00-ubuntu22.04-humble-20261025.img (5,178,916,864 bytes)",
+    "b09_image_xz": "jetmax-nano-b00-ubuntu22.04-humble-20261025.img.xz (675,830,888 bytes)",
+    "other_container": "jetmax-image-build-20261025 (9.54GB, 未纳入本仓库)",
+    "original_backup": "D:\\JetMax_Backup\\2026-10-09 (30GB, 未纳入本仓库)"
+  },
+  "validation_boundary": {
+    "done_offline": [
+      "ext4 full read-only e2fsck",
+      "arm64 userspace smoke",
+      "offline ssh key login + sudo + python + rclpy",
+      "xz integrity",
+      "gpt crc / partition manifest / boot payloads"
+    ],
+    "not_done": [
+      "physical Nano boot",
+      "current QSPI version compatibility",
+      "wifi/ssh connectivity on device",
+      "GPU/CSI/GPIO/UART/I2C",
+      "mechanical arm motion"
+    ]
+  }
+}

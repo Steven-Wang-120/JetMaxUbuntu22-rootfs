@@ -1,0 +1,11 @@
+[Unit]
+Description=Expand JetMax SD APP filesystem once on first target boot
+After=local-fs.target jetmax-firstboot.service
+Before=ssh.service
+ConditionPathExists=!/var/lib/jetmax-image/rootfs-resized
+[Service]
+Type=oneshot
+ExecStart=/usr/local/sbin/jetmax-resize-rootfs
+RemainAfterExit=yes
+[Install]
+WantedBy=multi-user.target
