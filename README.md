@@ -68,3 +68,7 @@ bash tools/verify.sh
 - 容器是停着的，导出的是文件系统层，不包含运行时进程、内存或 `/output` 挂载卷里的内容。
 - B09 交付只做过离线校验（ext4 e2fsck、ARM64 用户态冒烟、离线 SSH 登录、GPT 分区校验），没有在真实 Jetson Nano 上启动过，也没有验证 Wi-Fi、GPU/CSI、GPIO/UART/I2C 和机械臂动作。
 - 原 30 GB 备份 `D:\JetMax_Backup\2026-10-09` 未纳入本仓库。
+
+## 许可
+
+AGPL-3.0-or-later，全文见 `LICENSE`。分发或通过网络提供本仓库内容及其修改版时，需按该许可证公开对应源码。
